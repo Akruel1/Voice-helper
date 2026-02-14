@@ -14,29 +14,38 @@ namespace VoiceHelper
 
 		protected override void OnStartup(StartupEventArgs e)
 		{
-			base.OnStartup(e);
+			try
+			{
+				base.OnStartup(e);
 
-			// Создаём иконку в трее
-			_notifyIcon = new WinForms.NotifyIcon();
-			_notifyIcon.Icon = SystemIcons.Application;
-			_notifyIcon.Text = "Voice Helper";
-			_notifyIcon.Visible = true;
+				// Создаём иконку в трее
+				_notifyIcon = new WinForms.NotifyIcon();
+				_notifyIcon.Icon = SystemIcons.Application;
+				_notifyIcon.Text = "Voice Helper";
+				_notifyIcon.Visible = true;
 
-			// Создаём контекстное меню
-			var contextMenu = new WinForms.ContextMenuStrip();
-			var showMenuItem = new WinForms.ToolStripMenuItem("Открыть настройки");
-			showMenuItem.Click += ShowMenuItem_Click;
-			var exitMenuItem = new WinForms.ToolStripMenuItem("Выход");
-			exitMenuItem.Click += ExitMenuItem_Click;
+				// Создаём контекстное меню
+				var contextMenu = new WinForms.ContextMenuStrip();
+				var showMenuItem = new WinForms.ToolStripMenuItem("Открыть настройки");
+				showMenuItem.Click += ShowMenuItem_Click;
+				var exitMenuItem = new WinForms.ToolStripMenuItem("Выход");
+				exitMenuItem.Click += ExitMenuItem_Click;
 
-			contextMenu.Items.Add(showMenuItem);
-			contextMenu.Items.Add(exitMenuItem);
-			_notifyIcon.ContextMenuStrip = contextMenu;
+				contextMenu.Items.Add(showMenuItem);
+				contextMenu.Items.Add(exitMenuItem);
+				_notifyIcon.ContextMenuStrip = contextMenu;
 
-			_notifyIcon.DoubleClick += NotifyIcon_DoubleClick;
+				_notifyIcon.DoubleClick += NotifyIcon_DoubleClick;
 
-			// Обработка закрытия окна после загрузки
-			this.Activated += App_Activated;
+				// Обработка закрытия окна после загрузки
+				this.Activated += App_Activated;
+			}
+			catch (Exception ex)
+			{
+				System.Windows.MessageBox.Show($"Ошибка при запуске приложения:\n{ex.Message}\n\n{ex.StackTrace}", 
+					"Критическая ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+				Shutdown();
+			}
 		}
 
 		private void App_Activated(object? sender, EventArgs e)

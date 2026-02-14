@@ -33,6 +33,41 @@
 		<Setter Property="Padding" Value="20"/>
 	</Style>
 	
+	<!-- Стиль для основных кнопок -->
+	<Style x:Key="ModernButton" TargetType="Button">
+		<Setter Property="Background" Value="#3000D9FF"/>
+		<Setter Property="Foreground" Value="White"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="BorderBrush" Value="#00D9FF"/>
+		<Setter Property="Padding" Value="20,12"/>
+		<Setter Property="FontSize" Value="14"/>
+		<Setter Property="FontWeight" Value="SemiBold"/>
+		<Setter Property="Cursor" Value="Hand"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Border x:Name="border"
+							Background="{TemplateBinding Background}"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							CornerRadius="12"
+							Padding="{TemplateBinding Padding}">
+						<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+					</Border>
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsMouseOver" Value="True">
+							<Setter TargetName="border" Property="Background" Value="#5000D9FF"/>
+							<Setter TargetName="border" Property="BorderBrush" Value="#00D9FF"/>
+						</Trigger>
+						<Trigger Property="IsPressed" Value="True">
+							<Setter TargetName="border" Property="Background" Value="#7000D9FF"/>
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	
 	<!-- Стиль для компактных кнопок -->
 	<Style x:Key="CompactButtonStyle" TargetType="Button">
 		<Setter Property="Background" Value="Transparent"/>
@@ -85,11 +120,147 @@
 	
 	<!-- Стиль для ComboBox -->
 	<Style x:Key="ModernComboBoxStyle" TargetType="ComboBox">
-		<Setter Property="Background" Value="#20FFFFFF"/>
+		<Setter Property="Background" Value="#30FFFFFF"/>
 		<Setter Property="Foreground" Value="White"/>
-		<Setter Property="BorderBrush" Value="#4000D9FF"/>
+		<Setter Property="BorderBrush" Value="#6000D9FF"/>
 		<Setter Property="BorderThickness" Value="1"/>
 		<Setter Property="Padding" Value="12,8"/>
+		<Setter Property="FontSize" Value="13"/>
+		<Setter Property="Height" Value="38"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="ComboBox">
+					<Grid>
+						<ToggleButton x:Name="ToggleButton"
+									  Focusable="False"
+									  ClickMode="Press"
+									  IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+							<ToggleButton.Template>
+								<ControlTemplate TargetType="ToggleButton">
+									<Border x:Name="border"
+											Background="{Binding Background, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+											BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+											BorderThickness="{Binding BorderThickness, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+											CornerRadius="10"
+											Padding="{Binding Padding, RelativeSource={RelativeSource AncestorType=ComboBox}}">
+										<Grid>
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="Auto"/>
+											</Grid.ColumnDefinitions>
+											<Path Grid.Column="1" 
+												  Data="M0,0 L4,4 L8,0 Z" 
+												  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ComboBox}}" 
+												  Opacity="0.7"
+												  VerticalAlignment="Center"
+												  Width="8" Height="6"
+												  Stretch="Uniform"
+												  HorizontalAlignment="Right"
+												  Margin="5,0,0,0"/>
+										</Grid>
+									</Border>
+									<ControlTemplate.Triggers>
+										<Trigger Property="IsMouseOver" Value="True">
+											<Setter TargetName="border" Property="BorderBrush" Value="#8000D9FF"/>
+											<Setter TargetName="border" Property="Background" Value="#40FFFFFF"/>
+										</Trigger>
+										<Trigger Property="IsChecked" Value="True">
+											<Setter TargetName="border" Property="BorderBrush" Value="#00D9FF"/>
+										</Trigger>
+									</ControlTemplate.Triggers>
+								</ControlTemplate>
+							</ToggleButton.Template>
+						</ToggleButton>
+						<TextBlock IsHitTestVisible="False"
+								   Margin="12,8,30,8"
+								   VerticalAlignment="Center"
+								   HorizontalAlignment="Stretch"
+								   Foreground="{TemplateBinding Foreground}"
+								   TextOptions.TextFormattingMode="Display"
+								   TextOptions.TextRenderingMode="ClearType"
+								   SnapsToDevicePixels="True"
+								   UseLayoutRounding="True">
+							<TextBlock.Text>
+								<Binding Path="SelectedItem.Content" RelativeSource="{RelativeSource TemplatedParent}">
+									<Binding.FallbackValue>Выберите...</Binding.FallbackValue>
+								</Binding>
+							</TextBlock.Text>
+						</TextBlock>
+						<TextBox x:Name="PART_EditableTextBox"
+								 Style="{x:Null}"
+								 HorizontalAlignment="Left"
+								 VerticalAlignment="Bottom"
+								 Margin="3,3,23,3"
+								 Focusable="True"
+								 Background="Transparent"
+								 Visibility="Hidden"
+								 IsReadOnly="{TemplateBinding IsReadOnly}"/>
+						<Popup x:Name="PART_Popup" 
+							   Placement="Bottom"
+							   IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
+							   AllowsTransparency="True"
+							   PopupAnimation="Fade"
+							   PlacementTarget="{Binding ElementName=ToggleButton}">
+							<Border Background="#E01A1A2E" 
+									BorderBrush="#6000D9FF" 
+									BorderThickness="1"
+									CornerRadius="10"
+									MaxHeight="200"
+									MinWidth="{Binding ActualWidth, ElementName=ToggleButton}">
+								<Border.Effect>
+									<DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="0" Opacity="0.5"/>
+								</Border.Effect>
+								<ScrollViewer CanContentScroll="True">
+									<ItemsPresenter/>
+								</ScrollViewer>
+							</Border>
+						</Popup>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Setter Property="ItemContainerStyle">
+			<Setter.Value>
+				<Style TargetType="ComboBoxItem">
+					<Setter Property="Background" Value="Transparent"/>
+					<Setter Property="Foreground" Value="White"/>
+					<Setter Property="Padding" Value="12,8"/>
+					<Setter Property="Template">
+						<Setter.Value>
+							<ControlTemplate TargetType="ComboBoxItem">
+								<Border x:Name="itemBorder"
+										Background="{TemplateBinding Background}"
+										BorderBrush="Transparent"
+										BorderThickness="0"
+										Padding="{TemplateBinding Padding}">
+									<TextBlock Text="{Binding DisplayName}" 
+											   Foreground="{TemplateBinding Foreground}"/>
+								</Border>
+								<ControlTemplate.Triggers>
+									<Trigger Property="IsMouseOver" Value="True">
+										<Setter TargetName="itemBorder" Property="Background" Value="#4000D9FF"/>
+									</Trigger>
+									<Trigger Property="IsSelected" Value="True">
+										<Setter TargetName="itemBorder" Property="Background" Value="#5000D9FF"/>
+										<Setter TargetName="itemBorder" Property="BorderBrush" Value="#8000D9FF"/>
+										<Setter TargetName="itemBorder" Property="BorderThickness" Value="0,0,0,1"/>
+									</Trigger>
+								</ControlTemplate.Triggers>
+							</ControlTemplate>
+						</Setter.Value>
+					</Setter>
+				</Style>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	
+	<!-- Стиль для TextBox -->
+	<Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+		<Setter Property="Background" Value="#30FFFFFF"/>
+		<Setter Property="Foreground" Value="White"/>
+		<Setter Property="BorderBrush" Value="#6000D9FF"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="Padding" Value="10,8"/>
 		<Setter Property="FontSize" Value="13"/>
 		<Setter Property="Height" Value="36"/>
 	</Style>

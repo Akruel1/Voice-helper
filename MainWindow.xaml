@@ -118,23 +118,28 @@
 						<TextBlock Text="🌐 Язык" 
 								   Foreground="#80FFFFFF" 
 								   FontSize="11" 
-								   Margin="0,0,0,6"
-								   HorizontalAlignment="Center"/>
-						<ComboBox x:Name="LanguageComboBox" 
-								  Style="{StaticResource ModernComboBoxStyle}"
-								  Width="140"
-								  DisplayMemberPath="DisplayName"
-								  SelectionChanged="LanguageComboBox_SelectionChanged"
-								  ToolTip="Выбор языка распознавания"/>
-						<Button x:Name="InstallLanguageButton"
-								Content="⚙" 
-								Style="{StaticResource CompactButtonStyle}"
-								Width="32" 
-								Height="32"
-								Margin="0,6,0,0"
-								Click="InstallLanguageButton_Click"
-								Visibility="Collapsed"
-								ToolTip="Установить языковой пакет"/>
+								   Margin="0,0,0,8"
+								   HorizontalAlignment="Center"
+								   FontWeight="SemiBold"/>
+						<Grid>
+							<ComboBox x:Name="LanguageComboBox" 
+									  Style="{StaticResource ModernComboBoxStyle}"
+									  Width="160"
+									  DisplayMemberPath="DisplayName"
+									  SelectionChanged="LanguageComboBox_SelectionChanged"
+									  ToolTip="Выбор языка распознавания"/>
+							<Button x:Name="InstallLanguageButton"
+									Content="⚙" 
+									Style="{StaticResource CompactButtonStyle}"
+									Width="32" 
+									Height="32"
+									HorizontalAlignment="Right"
+									Margin="0,0,5,0"
+									Click="InstallLanguageButton_Click"
+									Visibility="Collapsed"
+									ToolTip="Установить языковой пакет"
+									Padding="0"/>
+						</Grid>
 					</StackPanel>
 					
 					<!-- Папка -->
@@ -188,8 +193,21 @@
 				</Grid>
 			</Border>
 			
-			<!-- Лог консоль -->
+			<!-- Кнопка макросов -->
 			<Border Grid.Row="2" 
+					Style="{StaticResource GlassPanelStyle}"
+					Margin="0,0,0,20"
+					Padding="20">
+				<Button Content="🎯 Установить макросы" 
+						Style="{StaticResource ModernButton}"
+						Click="MacrosButton_Click" 
+						Width="200" 
+						Height="40"
+						HorizontalAlignment="Center"/>
+			</Border>
+			
+			<!-- Лог консоль -->
+			<Border Grid.Row="3" 
 					Style="{StaticResource GlassPanelStyle}"
 					Margin="0,0,0,20"
 					Padding="20"

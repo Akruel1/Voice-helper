@@ -4,6 +4,7 @@ using System.Windows.Media;
 using System.Linq;
 using VoiceHelper.Services;
 using VoiceHelper.Controls;
+using WinForms = System.Windows.Forms;
 
 namespace VoiceHelper
 {
@@ -18,9 +19,18 @@ namespace VoiceHelper
 
 		public MainWindow()
 		{
-			InitializeComponent();
-			InitializeServices();
-			LoadSettings();
+			try
+			{
+				InitializeComponent();
+				InitializeServices();
+				LoadSettings();
+			}
+			catch (Exception ex)
+			{
+				System.Windows.MessageBox.Show($"Ошибка при инициализации главного окна:\n{ex.Message}\n\n{ex.StackTrace}", 
+					"Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+				throw;
+			}
 		}
 
 		private void InitializeServices()
@@ -136,7 +146,7 @@ namespace VoiceHelper
 		{
 			Dispatcher.Invoke(() =>
 			{
-				AddLog($"Распознано: {command}", LogType.Command);
+				AddLog($"🎤 Распознано: {command}", LogType.Command);
 			});
 
 			if (_commandProcessor != null)
@@ -223,7 +233,7 @@ namespace VoiceHelper
 			catch (Exception ex)
 			{
 				AddLog($"✗ Ошибка запуска: {ex.Message}", LogType.Error);
-				MessageBox.Show($"Не удалось запустить прослушивание:\n{ex.Message}", 
+				System.Windows.MessageBox.Show($"Не удалось запустить прослушивание:\n{ex.Message}", 
 					"Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
@@ -366,6 +376,13 @@ namespace VoiceHelper
 		private void MinimizeButton_Click(object sender, RoutedEventArgs e)
 		{
 			Hide();
+		}
+
+		private void MacrosButton_Click(object sender, RoutedEventArgs e)
+		{
+			var macroWindow = new MacroWindow();
+			macroWindow.Owner = this;
+			macroWindow.ShowDialog();
 		}
 
 		protected override void OnClosed(EventArgs e)

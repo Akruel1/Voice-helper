@@ -1,0 +1,117 @@
+<Window x:Class="VoiceHelper.MacroWindow"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:services="clr-namespace:VoiceHelper.Services"
+		Title="Управление макросами" Height="650" Width="750"
+		WindowStartupLocation="CenterScreen"
+		Background="Transparent">
+	<Window.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary Source="/Themes/ModernTheme.xaml"/>
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Window.Resources>
+	
+	<Grid Margin="25">
+		<Grid.Background>
+			<LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+				<GradientStop Color="#0A0A0F" Offset="0"/>
+				<GradientStop Color="#1A1A2E" Offset="0.5"/>
+				<GradientStop Color="#16213E" Offset="1"/>
+			</LinearGradientBrush>
+		</Grid.Background>
+		
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+		
+		<!-- Заголовок -->
+		<TextBlock Grid.Row="0" 
+				   Text="🎯 Управление макросами" 
+				   Style="{StaticResource TitleTextStyle}"
+				   Margin="0,0,0,20"/>
+		
+		<!-- Список макросов -->
+		<Border Grid.Row="1" 
+				Style="{StaticResource GlassPanelStyle}"
+				Margin="0,0,0,15">
+			<Grid>
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="*"/>
+				</Grid.RowDefinitions>
+				<TextBlock Text="Текущие макросы" 
+						   Foreground="#80FFFFFF" 
+						   FontSize="12" 
+						   Margin="0,0,0,12"
+						   FontWeight="SemiBold"/>
+				<ListBox x:Name="MacrosListBox" 
+						 Grid.Row="1"
+						 Background="Transparent"
+						 BorderThickness="0"
+						 Foreground="White">
+					<ListBox.ItemTemplate>
+						<DataTemplate>
+							<Grid Margin="0,5">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+								<StackPanel>
+									<TextBlock Text="{Binding TriggerWord}" 
+											   FontWeight="Bold" 
+											   Foreground="#00D9FF"/>
+									<TextBlock FontSize="11" 
+											   Foreground="#80FFFFFF">
+										<TextBlock.Text>
+											<MultiBinding StringFormat="{}{0}: {1}">
+												<Binding Path="Type"/>
+												<Binding Path="DisplayText"/>
+											</MultiBinding>
+										</TextBlock.Text>
+									</TextBlock>
+								</StackPanel>
+								<Button Grid.Column="1" 
+										Content="✕" 
+										Style="{StaticResource CompactButtonStyle}"
+										Width="30" 
+										Height="30"
+										Padding="0"
+										Click="DeleteMacroButton_Click">
+									<Button.Tag>
+										<Binding Path="TriggerWord"/>
+									</Button.Tag>
+								</Button>
+							</Grid>
+						</DataTemplate>
+					</ListBox.ItemTemplate>
+				</ListBox>
+			</Grid>
+		</Border>
+		
+		<!-- Кнопки -->
+		<Grid Grid.Row="2">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="Auto"/>
+			</Grid.ColumnDefinitions>
+			<Button Grid.Column="0" 
+					Content="➕ Добавить команду" 
+					Style="{StaticResource ModernButton}"
+					Click="AddMacroButton_Click" 
+					Width="200" 
+					Height="40"
+					HorizontalAlignment="Left"/>
+			<Button Grid.Column="1" 
+					Content="Закрыть" 
+					Style="{StaticResource CompactButtonStyle}"
+					Click="CloseButton_Click" 
+					Width="120" 
+					Height="40"
+					HorizontalAlignment="Right"/>
+		</Grid>
+	</Grid>
+</Window>

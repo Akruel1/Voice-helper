@@ -214,27 +214,14 @@
 			</Ellipse.Effect>
 		</Ellipse>
 		
-		<!-- Иконка микрофона (более реалистичная) -->
-		<Canvas x:Name="MicrophoneIcon" Width="28" Height="28" 
-				HorizontalAlignment="Center" VerticalAlignment="Center">
-			<!-- Основание микрофона -->
-			<Ellipse Canvas.Left="6" Canvas.Top="2" Width="16" Height="18" 
-					 Fill="White" Opacity="0.95"/>
-			<!-- Корпус микрофона -->
-			<Rectangle Canvas.Left="8" Canvas.Top="4" Width="12" Height="14" 
-					   Fill="White" Opacity="0.95" RadiusX="2" RadiusY="2"/>
-			<!-- Решётка микрофона -->
-			<Ellipse Canvas.Left="9" Canvas.Top="6" Width="10" Height="10" 
-					 Stroke="White" StrokeThickness="1.2" Fill="Transparent"/>
-			<Line Canvas.Left="12" Canvas.Top="6" X2="12" Y2="16" 
-				  Stroke="White" StrokeThickness="0.8"/>
-			<Line Canvas.Left="15" Canvas.Top="6" X2="15" Y2="16" 
-				  Stroke="White" StrokeThickness="0.8"/>
-			<!-- Подставка -->
-			<Path Data="M5,20 L5,22 L23,22 L23,20 Z" 
-				  Fill="White" Opacity="0.95"/>
-			<Path Data="M7,22 L7,24 L21,24 L21,22 Z" 
-				  Fill="White" Opacity="0.8"/>
-		</Canvas>
+		<!-- Иконка микрофона (современная, простая) -->
+		<Path x:Name="MicrophoneIcon" 
+			  Data="M12,2 C10.9,2 10,2.9 10,4 L10,12 C10,15.3 12.7,18 16,18 C19.3,18 22,15.3 22,12 L22,4 C22,2.9 21.1,2 20,2 L12,2 Z M16,20 C11.6,20 8,16.4 8,12 L6,12 C6,17.5 10.5,22 16,22 C21.5,22 26,17.5 26,12 L24,12 C24,16.4 20.4,20 16,20 Z" 
+			  Fill="White" 
+			  Stretch="Uniform"
+			  Width="24" Height="24"
+			  HorizontalAlignment="Center"
+			  VerticalAlignment="Center"
+			  Opacity="0.95"/>
 	</Grid>
 </Window>
