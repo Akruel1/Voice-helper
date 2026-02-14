@@ -1,0 +1,147 @@
+<UserControl x:Class="VoiceHelper.Controls.AnimatedMicButton"
+			 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 Width="120" Height="120">
+	<UserControl.Resources>
+		<!-- Анимация пульсации -->
+		<Storyboard x:Key="PulseAnimation" RepeatBehavior="Forever">
+			<DoubleAnimation Storyboard.TargetName="MicCircle"
+							 Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+							 From="1.0" To="1.2" Duration="0:0:1.5"
+							 AutoReverse="True">
+				<DoubleAnimation.EasingFunction>
+					<CubicEase EasingMode="EaseInOut"/>
+				</DoubleAnimation.EasingFunction>
+			</DoubleAnimation>
+			<DoubleAnimation Storyboard.TargetName="MicCircle"
+							 Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+							 From="1.0" To="1.2" Duration="0:0:1.5"
+							 AutoReverse="True">
+				<DoubleAnimation.EasingFunction>
+					<CubicEase EasingMode="EaseInOut"/>
+				</DoubleAnimation.EasingFunction>
+			</DoubleAnimation>
+		</Storyboard>
+		
+		<!-- Анимация волн -->
+		<Storyboard x:Key="Wave1Animation" RepeatBehavior="Forever">
+			<DoubleAnimation Storyboard.TargetName="Wave1"
+							 Storyboard.TargetProperty="Opacity"
+							 From="0.6" To="0" Duration="0:0:2">
+				<DoubleAnimation.EasingFunction>
+					<CubicEase EasingMode="EaseOut"/>
+				</DoubleAnimation.EasingFunction>
+			</DoubleAnimation>
+			<DoubleAnimation Storyboard.TargetName="Wave1"
+							 Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+							 From="1.0" To="2.5" Duration="0:0:2">
+				<DoubleAnimation.EasingFunction>
+					<CubicEase EasingMode="EaseOut"/>
+				</DoubleAnimation.EasingFunction>
+			</DoubleAnimation>
+			<DoubleAnimation Storyboard.TargetName="Wave1"
+							 Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+							 From="1.0" To="2.5" Duration="0:0:2">
+				<DoubleAnimation.EasingFunction>
+					<CubicEase EasingMode="EaseOut"/>
+				</DoubleAnimation.EasingFunction>
+			</DoubleAnimation>
+		</Storyboard>
+		
+		<Storyboard x:Key="Wave2Animation" RepeatBehavior="Forever">
+			<DoubleAnimation Storyboard.TargetName="Wave2"
+							 Storyboard.TargetProperty="Opacity"
+							 From="0.4" To="0" Duration="0:0:2"
+							 BeginTime="0:0:0.5">
+				<DoubleAnimation.EasingFunction>
+					<CubicEase EasingMode="EaseOut"/>
+				</DoubleAnimation.EasingFunction>
+			</DoubleAnimation>
+			<DoubleAnimation Storyboard.TargetName="Wave2"
+							 Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+							 From="1.0" To="2.5" Duration="0:0:2"
+							 BeginTime="0:0:0.5">
+				<DoubleAnimation.EasingFunction>
+					<CubicEase EasingMode="EaseOut"/>
+				</DoubleAnimation.EasingFunction>
+			</DoubleAnimation>
+			<DoubleAnimation Storyboard.TargetName="Wave2"
+							 Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+							 From="1.0" To="2.5" Duration="0:0:2"
+							 BeginTime="0:0:0.5">
+				<DoubleAnimation.EasingFunction>
+					<CubicEase EasingMode="EaseOut"/>
+				</DoubleAnimation.EasingFunction>
+			</DoubleAnimation>
+		</Storyboard>
+	</UserControl.Resources>
+	
+	<Grid>
+		<!-- Волны -->
+		<Ellipse x:Name="Wave1" Width="120" Height="120" Opacity="0" RenderTransformOrigin="0.5,0.5">
+			<Ellipse.RenderTransform>
+				<ScaleTransform/>
+			</Ellipse.RenderTransform>
+			<Ellipse.Stroke>
+				<SolidColorBrush x:Name="Wave1Brush" Color="#00D9FF" Opacity="0.6"/>
+			</Ellipse.Stroke>
+			<Ellipse.StrokeThickness>2</Ellipse.StrokeThickness>
+		</Ellipse>
+		
+		<Ellipse x:Name="Wave2" Width="120" Height="120" Opacity="0" RenderTransformOrigin="0.5,0.5">
+			<Ellipse.RenderTransform>
+				<ScaleTransform/>
+			</Ellipse.RenderTransform>
+			<Ellipse.Stroke>
+				<SolidColorBrush x:Name="Wave2Brush" Color="#00D9FF" Opacity="0.4"/>
+			</Ellipse.Stroke>
+			<Ellipse.StrokeThickness>2</Ellipse.StrokeThickness>
+		</Ellipse>
+		
+		<!-- Основной круг -->
+		<Ellipse x:Name="MicCircle" Width="100" Height="100" RenderTransformOrigin="0.5,0.5">
+			<Ellipse.RenderTransform>
+				<ScaleTransform/>
+			</Ellipse.RenderTransform>
+			<Ellipse.Fill>
+				<RadialGradientBrush>
+					<GradientStop Color="#4000D9FF" Offset="0"/>
+					<GradientStop Color="#0000D9FF" Offset="1"/>
+				</RadialGradientBrush>
+			</Ellipse.Fill>
+			<Ellipse.Stroke>
+				<SolidColorBrush x:Name="CircleStrokeBrush" Color="#00D9FF"/>
+			</Ellipse.Stroke>
+			<Ellipse.StrokeThickness>3</Ellipse.StrokeThickness>
+			<Ellipse.Effect>
+				<DropShadowEffect x:Name="GlowEffect" 
+								   Color="#00D9FF" 
+								   BlurRadius="20" 
+								   ShadowDepth="0" 
+								   Opacity="0.8"/>
+			</Ellipse.Effect>
+		</Ellipse>
+		
+		<!-- Иконка микрофона (более реалистичная) -->
+		<Canvas Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center">
+			<!-- Основание микрофона -->
+			<Ellipse Canvas.Left="12" Canvas.Top="8" Width="16" Height="20" 
+					 Fill="White" Opacity="0.9"/>
+			<!-- Корпус микрофона -->
+			<Rectangle Canvas.Left="14" Canvas.Top="10" Width="12" Height="16" 
+					   Fill="White" Opacity="0.9" RadiusX="2" RadiusY="2"/>
+			<!-- Решётка микрофона -->
+			<Ellipse Canvas.Left="15" Canvas.Top="12" Width="10" Height="10" 
+					 Stroke="White" StrokeThickness="1.5" Fill="Transparent"/>
+			<Line Canvas.Left="18" Canvas.Top="12" X2="18" Y2="22" 
+				  Stroke="White" StrokeThickness="1"/>
+			<Line Canvas.Left="22" Canvas.Top="12" X2="22" Y2="22" 
+				  Stroke="White" StrokeThickness="1"/>
+			<!-- Подставка -->
+			<Path Data="M10,28 L10,30 L30,30 L30,28 Z" 
+				  Fill="White" Opacity="0.9"/>
+			<Path Data="M12,30 L12,32 L28,32 L28,30 Z" 
+				  Fill="White" Opacity="0.7"/>
+		</Canvas>
+	</Grid>
+</UserControl>
